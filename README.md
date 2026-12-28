@@ -118,4 +118,4 @@ I added a date picker and a GitHub Actions workflow.
 
 ## How it was built
 
-I used Claude Code as the coding tool. The expected values in `api/test/api.integration.ts` were checked with a separate script that recalculates the brief from the CSV.
+It took about 2 hours. I used Claude Code as the coding tool. The expected values in `api/test/api.integration.ts` were checked with a separate script that recalculates the brief from the CSV.
