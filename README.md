@@ -48,7 +48,7 @@ The GitHub Actions workflow in `.github/workflows/ci.yml` runs all of these on e
 
 ## Hosting
 
-Two Vercel projects deploy from this repository on every push to `main`: `web/` and `api/`. The database is Neon PostgreSQL. All three are in Singapore, so each brief needs only short trips between them. Migrations and the import are run from a developer machine with `DATABASE_URL` set to the Neon address.
+`web/` and `api/` are two Vercel projects, deployed with the Vercel command line. The database is Neon PostgreSQL. All three are in Singapore, so each brief needs only short trips between them. Migrations and the import are run from a developer machine with `DATABASE_URL` set to the Neon address.
 
 ## Where things live
 
@@ -105,7 +105,7 @@ If two valid rows disagree about the same stock and day, the first one is kept a
 
 ## Optional extras
 
-I added a date picker, a GitHub Actions workflow and automatic deploys from `main`.
+I added a date picker and a GitHub Actions workflow.
 
 ## With more time
 
