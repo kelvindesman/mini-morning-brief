@@ -1,0 +1,285 @@
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --text: #1d2327;
+  --muted: #5b646b;
+  --line: #dcdad2;
+  --accent: #1f4e5f;
+  --up: #17693c;
+  --down: #a92a20;
+  --critical: #a92a20;
+  --critical-bg: #fbe6e3;
+  --caution: #7a4b00;
+  --caution-bg: #fdf0d0;
+  --info: #1c5687;
+  --info-bg: #e2eef9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.site-header,
+main,
+footer {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+.muted,
+footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+button,
+input {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.secondary,
+input {
+  background: var(--surface);
+  color: var(--text);
+  border-color: #8a9197;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.date-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.notice {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.notice button {
+  margin-top: 0.75rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.card {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.card.level-critical {
+  border-color: var(--critical);
+}
+
+.card.level-caution {
+  border-color: var(--caution);
+}
+
+.card.level-info {
+  border-color: var(--info);
+}
+
+.card header {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.price {
+  display: grid;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flag,
+.status {
+  width: fit-content;
+  padding: 0.15rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.flag-level {
+  font-weight: 400;
+}
+
+.flag-level::before {
+  content: '· ';
+}
+
+.status {
+  background: #eceae4;
+  color: var(--muted);
+}
+
+.flag.level-critical {
+  background: var(--critical-bg);
+  color: var(--critical);
+}
+
+.flag.level-caution {
+  background: var(--caution-bg);
+  color: var(--caution);
+}
+
+.flag.level-info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  list-style: none;
+}
+
+.stock-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.stock-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.stock-list li > div {
+  display: grid;
+  min-width: 0;
+}
+
+.error {
+  color: var(--critical);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  importer:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: importer } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run pytest
+
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  # Starts the app exactly as the README says, then tests the API and the pages against it.
+  end-to-end:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: docker compose up --detach --build
+      - run: curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 --output /dev/null http://localhost:3000
+      - name: Import again and check that no rows were added
+        run: |
+          docker compose run --rm import | tee import.log
+          grep "now holds 441 daily prices" import.log
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter api test:integration
+        env: { DATABASE_URL: "postgres://brief:brief@localhost:5432/brief" }
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - run: pnpm --filter web exec playwright test
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: screenshots, path: web/test-results }
+      - if: failure()
+        run: docker compose logs

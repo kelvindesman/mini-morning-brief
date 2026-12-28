@@ -1,0 +1,53 @@
+# Starts in order: database, migrations, data import, API, web app.
+x-database-url: &database-url postgres://brief:brief@db:5432/brief
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: brief
+      POSTGRES_PASSWORD: brief
+      POSTGRES_DB: brief
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      # -h avoids a false "ready" from the temporary server that runs during first-time setup.
+      test: pg_isready -h 127.0.0.1 -U brief
+      interval: 2s
+      retries: 30
+
+  migrate:
+    build: { context: ., dockerfile: api/Dockerfile }
+    command: node_modules/.bin/node-pg-migrate up --migrations-dir migrations
+    environment: { DATABASE_URL: *database-url }
+    depends_on:
+      db: { condition: service_healthy }
+
+  import:
+    build: importer
+    command: /data/prices.csv
+    environment: { DATABASE_URL: *database-url }
+    volumes: ["./data:/data:ro"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    build: { context: ., dockerfile: api/Dockerfile }
+    environment: { DATABASE_URL: *database-url, PORT: 4000 }
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on:
+      import: { condition: service_completed_successfully }
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:4000/instruments
+      interval: 2s
+      retries: 30
+
+  web:
+    build: { context: ., dockerfile: web/Dockerfile }
+    environment: { API_URL: "http://api:4000" }
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db-data:

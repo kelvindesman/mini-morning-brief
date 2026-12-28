@@ -1,0 +1,15 @@
+[project]
+name = "morning-brief-import"
+version = "1.0.0"
+description = "Loads end-of-day price CSV files into PostgreSQL"
+requires-python = ">=3.12"
+dependencies = ["psycopg[binary]>=3.2"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
