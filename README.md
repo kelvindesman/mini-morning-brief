@@ -2,6 +2,8 @@
 
 Follow a few stocks and get a short, fact-only brief for each one: the close, the day change, the volume against its average, the 20-day range, and flags when written rules are met. It never says buy, sell or hold, and it predicts nothing.
 
+**Live demo:** <https://mini-morning-brief-web-three.vercel.app> (API: <https://mini-morning-brief-api-pearl.vercel.app/brief>)
+
 ## Run it
 
 You need Docker.
