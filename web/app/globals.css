@@ -175,6 +175,7 @@ button:disabled {
 
 .price {
   display: grid;
+  align-content: start;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
