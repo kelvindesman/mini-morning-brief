@@ -3,15 +3,18 @@
  * Needs DATABASE_URL, with migrations applied and data/prices.csv imported.
  */
 import { INestApplication } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
 import request from 'supertest';
-import { createApp } from '../src/create-app';
+import { AppModule } from '../src/app.module';
+import { configureApp } from '../src/configure-app';
 import { Database } from '../src/database/database';
 
 let app: INestApplication;
 const api = () => request(app.getHttpServer());
 
 beforeAll(async () => {
-  app = await createApp();
+  app = await NestFactory.create(AppModule);
+  configureApp(app);
   await app.init();
 });
 
