@@ -44,7 +44,11 @@ DATABASE_URL=postgres://brief:brief@localhost:5432/brief pnpm --filter api test:
 pnpm --filter web exec playwright test
 ```
 
-GitHub Actions runs all of these on every push, against the app started with `docker compose up`.
+The GitHub Actions workflow in `.github/workflows/ci.yml` runs all of these on every push, against the app started with `docker compose up`.
+
+## Hosting
+
+Two Vercel projects deploy from this repository on every push to `main`: `web/` and `api/`. The database is Neon PostgreSQL. All three are in Singapore, so each brief needs only short trips between them. Migrations and the import are run from a developer machine with `DATABASE_URL` set to the Neon address.
 
 ## Where things live
 
@@ -101,7 +105,7 @@ If two valid rows disagree about the same stock and day, the first one is kept a
 
 ## Optional extras
 
-I added a date picker and a GitHub Actions workflow.
+I added a date picker, a GitHub Actions workflow and automatic deploys from `main`.
 
 ## With more time
 
